@@ -1,13 +1,17 @@
 # Changelog
 
-## 0.4.1 - 2026-11-03
+## 0.4.2 - 2026-12-07
 
-- Scroll views latch mouse-wheel runs as browsers do: a wheel run that starts in a scroll view stays in it at its edges, rather than scrolling an ancestor mid-run, until the wheel pauses for 150 ms, and the page does not scroll meanwhile; a trackpad gesture keeps its scroll view until it ends. It is on by default; turn it off per scroll view or scroll box with wheelLatching(false) in FUI-AS, wheel_latching(false) in FUI-RS or WheelLatching = false in FUI-CS (the runtime's ui_set_scroll_wheel_latching).
+- The managed harness passes a framework's WebAssembly instantiator a third argument, a host context whose getStoredFile(id) returns the browser File that a file picker or an external drop stored under that id, so a framework can read picked and dropped files with its own file APIs.
 
 ## 0.4.0 - 2026-11-03
 
 - The browser harness's loading overlay shows the runtime asset and built-in font progress on pages without the templates' overlay script, and an application can name what the overlay says it is loading (loadingDetail, on harness options and routed-harness routes).
 - The browser harness's error messages no longer assume an AssemblyScript application: an ABI mismatch, a missing wheel export and an overflowing shared text or key buffer are described for any SDK, so FUI-CS and FUI-RS users are not told to rebuild with FUI-AS.
+
+## 0.4.1 - 2026-11-03
+
+- Scroll views latch mouse-wheel runs as browsers do: a wheel run that starts in a scroll view stays in it at its edges, rather than scrolling an ancestor mid-run, until the wheel pauses for 150 ms, and the page does not scroll meanwhile; a trackpad gesture keeps its scroll view until it ends. It is on by default; turn it off per scroll view or scroll box with wheelLatching(false) in FUI-AS, wheel_latching(false) in FUI-RS or WheelLatching = false in FUI-CS (the runtime's ui_set_scroll_wheel_latching).
 
 ## 0.3.0 - 2026-10-30
 

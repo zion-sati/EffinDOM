@@ -549,7 +549,9 @@ async function gotoBridgePage(
     };
   }, runtimeConfig);
   await page.goto(`${baseUrl}/v2/browser-bridge/index.html${query}`);
-  await page.waitForFunction(() => window.__bridgeReady === true || typeof window.__bridgeError === 'string');
+  // The bridge sets __bridgeReady once its runtime boots, before the page's harness has committed its scene, so the
+  // page is ready when the harness has written __bridgeState.
+  await page.waitForFunction(() => window.__bridgeState !== undefined || typeof window.__bridgeError === 'string');
   const error = await page.evaluate(() => window.__bridgeError ?? null);
   expect(error).toBeNull();
 }

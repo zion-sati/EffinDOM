@@ -1736,6 +1736,7 @@ export function startManagedHarness(options: ManagedHarnessOptions): void {
       const instance = await (loadOptions.instantiateApp ?? instantiateApp)(
         wasmModule,
         createAppImports(loadOptions.hostServices),
+        { getStoredFile: fileHost.getStoredFile },
       );
       const exports = instance.exports as unknown as Exports;
       const keyBufferPtr = exports.__fui_key_buffer();

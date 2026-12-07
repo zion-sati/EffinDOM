@@ -664,9 +664,14 @@ export function createManagedHarnessFileHost(dependencies: ManagedHarnessFileHos
     }
   }
 
+  function getStoredFile(fileId: string): File | undefined {
+    return storedBrowserFiles.get(fileId);
+  }
+
   return {
     cancelAllForSession,
     dispatchExternalDragEvent,
+    getStoredFile,
     mapExternalDropEffect,
     imports: {
       fui_file_capabilities(): number {

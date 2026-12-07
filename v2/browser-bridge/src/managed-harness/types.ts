@@ -205,15 +205,33 @@ export interface HarnessContext<Exports extends HarnessExports> {
 }
 
 /**
+ * What the harness offers a framework's instantiation hook beside the app's
+ * imports: browser objects the harness keeps that a raw WebAssembly app only
+ * reaches by id.
+ */
+export interface WasmAppHostContext {
+  /**
+   * The browser `File` behind a file id the harness gave the app (a picked
+   * file, or a file dropped on the canvas), or undefined for an unknown id.
+   * Ids of items still being dragged name no file: browsers hide the files
+   * until the drop.
+   */
+  getStoredFile(this: void, fileId: string): File | undefined;
+}
+
+/**
  * Framework-owned WASM instantiation hook.
  *
  * The runtime deliberately defaults to raw WebAssembly instantiation. A
  * framework that requires language-specific imports may supply this hook
- * without making the runtime depend on that framework or language.
+ * without making the runtime depend on that framework or language. Its
+ * context gives the framework the browser objects behind the ids the app
+ * receives.
  */
 export type WasmAppInstantiator = (
   module: WebAssembly.Module,
   imports: WebAssembly.Imports,
+  context: WasmAppHostContext,
 ) => Promise<WebAssembly.Instance>;
 
 export interface HarnessOptions<Exports extends HarnessExports> {

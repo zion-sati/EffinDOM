@@ -158,6 +158,27 @@ The browser bridge owns the actual `navigator.clipboard.write(...)` call. If
 the browser rejects rich clipboard writes, it falls back to
 `navigator.clipboard.writeText(plainText)` so plain copy still succeeds.
 
+## Framework instantiation hook
+
+A framework whose application is not a raw WebAssembly module (fui-cs runs a
+NetWasm module) passes `instantiateApp` to the managed or routed harness. The
+harness calls it with the compiled module, the imports it built for the
+application, and a context:
+
+```ts
+const instantiateApp: WasmAppInstantiator = async (module, imports, context) => {
+  // context.getStoredFile(id): the browser File behind a file id the app received
+  // (a picked file, or a file dropped on the canvas), or undefined.
+  ...
+};
+```
+
+The harness keeps the `File` objects behind the ids in its file callbacks, so
+a raw WebAssembly application reads them through `fui_file_read_chunk`. A
+framework that can hold JavaScript objects gets the `File` itself through
+`getStoredFile` instead. During an external drag the items' ids name no file
+yet, because browsers hide the files until the drop.
+
 ## Loading overlay
 
 The managed harness covers a loading application with an overlay only when the
